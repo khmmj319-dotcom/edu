@@ -25,7 +25,6 @@
             background: radial-gradient(circle at 12% 18%, #bfdbfe 0%, #e0f2fe 38%, #f8fafc 72%, #e0e7ff 100%);
             -webkit-tap-highlight-color: transparent;
         }
-        /* 앱스토어 스타일 글래스 카드 & 다층 입체 그림자 */
         .app-card {
             background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.92) 100%);
             backdrop-filter: blur(12px);
@@ -35,7 +34,6 @@
                 0 4px 10px -4px rgba(14, 165, 233, 0.08),
                 inset 0 1px 0 rgba(255, 255, 255, 0.95);
         }
-        /* 배경: 은은한 도트 패턴 + 오로라 컬러 오브 */
         .app-mesh-bg {
             background-color: #f1f5f9;
             background-image:
@@ -45,7 +43,6 @@
                 radial-gradient(circle at 82% 92%, rgba(20, 184, 166, 0.16) 0%, transparent 42%);
             background-size: 20px 20px, 100% 100%, 100% 100%, 100% 100%;
         }
-        /* 아이콘 스퀴클 입체 광택 */
         .icon-gloss {
             position: relative;
             overflow: hidden;
@@ -82,15 +79,15 @@
 </head>
 <body class="min-h-screen flex justify-center items-start sm:items-center sm:p-4 text-slate-800 overflow-hidden">
 
-    <!-- 모바일 앱 컨테이너 (화면 높이에 맞춰 헤더 고정, 내부만 스크롤) -->
+    <!-- 모바일 앱 컨테이너 -->
     <div class="w-full max-w-md h-dvh sm:h-[760px] sm:max-h-[90vh] app-mesh-bg sm:rounded-[2.25rem] shadow-[0_25px_60px_-15px_rgba(14,116,144,0.28)] overflow-hidden flex flex-col relative border border-white/80">
 
-        <!-- 상단 헤더 (해양수산부 오션 블루 테마) -->
+        <!-- 상단 헤더 -->
         <header class="bg-gradient-to-br from-slate-900 via-blue-800 to-cyan-600 text-white px-4 pt-3.5 pb-4 rounded-b-[1.75rem] shadow-[0_14px_32px_-8px_rgba(2,132,199,0.5)] shrink-0 relative overflow-hidden">
             <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-cyan-300/25 blur-2xl pointer-events-none"></div>
             <div class="absolute -left-10 -bottom-12 w-44 h-44 rounded-full bg-indigo-400/25 blur-2xl pointer-events-none"></div>
             <div class="absolute right-6 bottom-2 w-24 h-24 rounded-full border border-white/10 pointer-events-none"></div>
-            <!-- 1단: 이전 버튼(목록화면) + 연도 배지 + 새로고침·공지사항 (한 줄 균형 정렬) -->
+
             <div class="flex items-center justify-between gap-2 mb-2 relative z-10">
                 <div class="flex items-center gap-1.5 min-w-0">
                     <button id="backBtn" onclick="showMainView()" class="hidden h-7 px-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 active:scale-95 transition inline-flex items-center gap-1 text-white text-[11px] font-semibold whitespace-nowrap shrink-0" aria-label="메인으로 돌아가기">
@@ -106,14 +103,18 @@
                     <button onclick="refreshApp()" class="h-7 w-7 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 active:scale-95 text-white flex items-center justify-center transition shadow-sm" title="최신 버전 새로고침" aria-label="새로고침">
                         <i class="fa-solid fa-rotate-right text-[11px]"></i>
                     </button>
-                    <button onclick="openNoticeModal()" class="h-7 px-2.5 rounded-full bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-900 text-[11px] font-bold shadow-sm flex items-center gap-1 transition whitespace-nowrap" aria-label="공지사항">
+                    <button id="clerkOpenBtn" onclick="openClerkModal()" class="hidden h-7 px-2.5 rounded-full bg-emerald-400 hover:bg-emerald-300 active:scale-95 text-slate-900 text-[11px] font-bold shadow-sm flex items-center gap-1 transition whitespace-nowrap" aria-label="서무 조회">
+                        <i class="fa-solid fa-users text-[10px]"></i>
+                        <span>서무조회</span>
+                    </button>
+                    <button onclick="openNoticeModal()" class="relative h-7 px-2.5 rounded-full bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-900 text-[11px] font-bold shadow-sm flex items-center gap-1 transition whitespace-nowrap" aria-label="공지사항">
                         <i class="fa-solid fa-bullhorn text-[10px]"></i>
                         <span>공지사항</span>
+                        <span id="noticeRedDot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-white animate-pulse"></span>
                     </button>
                 </div>
             </div>
 
-            <!-- 2단: 타이틀 & 아이콘 (잘림 없이 전체 표시) -->
             <div class="flex items-center justify-between gap-2.5 relative z-10">
                 <div class="min-w-0 flex-1">
                     <h1 id="headerTitle" onclick="handleTitleTap()" class="text-lg font-bold tracking-tight leading-tight select-none cursor-pointer drop-shadow-sm">사이버교육 관리시스템</h1>
@@ -127,7 +128,6 @@
 
         <!-- 메인 화면 -->
         <main id="mainView" class="flex-1 overflow-y-auto px-3.5 py-3 space-y-2.5 fade-in">
-            <!-- 상단 크게: 교육 리스트 바로가기 카드 -->
             <button onclick="showListView()" class="w-full text-left app-card rounded-2xl p-3.5 hover:shadow-xl border border-white/90 active:scale-[0.99] transition group relative overflow-hidden">
                 <div class="absolute -right-6 -top-6 w-36 h-36 bg-gradient-to-br from-sky-200/60 to-indigo-100/30 rounded-full opacity-90 group-hover:scale-110 transition"></div>
                 <div class="relative z-10">
@@ -146,7 +146,6 @@
                         </div>
                     </div>
 
-                    <!-- 진행률 바 및 요약 수치 -->
                     <div class="bg-gradient-to-br from-sky-50/90 via-white/80 to-indigo-50/50 rounded-xl p-2.5 border border-sky-100/90 shadow-inner">
                         <div class="flex items-center justify-between text-[11px] mb-1.5">
                             <span class="font-semibold text-slate-700">전체 이수 진행률</span>
@@ -163,7 +162,6 @@
                 </div>
             </button>
 
-            <!-- 중간 감성 일러스트 배너 (이미지 없어도 기본 디자인 배너로 예쁘게 표시) -->
             <div class="relative rounded-2xl overflow-hidden shadow-md border border-white/90 bg-gradient-to-r from-sky-600 via-cyan-500 to-teal-500 h-[76px] flex items-end">
                 <div class="absolute -right-6 -top-8 w-32 h-32 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
                 <div class="absolute left-3 top-2 flex items-center gap-2 text-white/90 z-10 pointer-events-none">
@@ -180,7 +178,6 @@
                 </div>
             </div>
 
-            <!-- 5개 교육 사이트 바로가기 -->
             <section>
                 <div class="flex items-center justify-between px-1 mb-1.5">
                     <h3 class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
@@ -191,11 +188,18 @@
                 </div>
                 <div class="grid grid-cols-1 gap-1.5" id="siteLinksContainer"></div>
             </section>
+
+            <div class="pt-1 pb-2 flex items-center justify-between px-1">
+                <span id="currentUserBadge" class="text-[11px] text-slate-500 font-medium"></span>
+                <button onclick="openAdminLoginModal()" class="text-[11px] text-slate-400 hover:text-slate-700 font-semibold px-2 py-1 rounded-lg hover:bg-white/70 transition flex items-center gap-1">
+                    <i class="fa-solid fa-user-shield text-[10px]"></i>
+                    <span>관리자 로그인</span>
+                </button>
+            </div>
         </main>
 
         <!-- 교육 리스트 화면 -->
         <main id="listView" class="hidden flex-1 flex flex-col overflow-hidden fade-in">
-            <!-- 상단 요약 바 -->
             <div class="px-4 pt-3 pb-2 shrink-0">
                 <div class="app-card rounded-2xl p-3 border border-white flex items-center justify-between text-center">
                     <div class="flex-1">
@@ -214,7 +218,6 @@
                 </div>
             </div>
 
-            <!-- 검색창 + 반영 + 추가 -->
             <div class="px-4 py-2 flex items-center gap-2 shrink-0">
                 <div class="relative flex-1">
                     <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
@@ -230,10 +233,9 @@
                 </button>
             </div>
 
-            <!-- 필터 탭 -->
             <div class="px-4 pb-2 shrink-0">
                 <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="text-[11px] font-medium text-slate-500 whitespace-nowrap">이수 내역은 이 기기에 자동 저장됩니다</span>
+                    <span class="text-[11px] font-medium text-slate-500 whitespace-nowrap">이수 내역은 자동 저장됩니다</span>
                     <button onclick="openBackupModal()" class="px-2.5 py-1 rounded-lg bg-white border border-sky-200 text-sky-700 text-[11px] font-semibold hover:bg-sky-50 active:scale-95 transition flex items-center gap-1 shadow-sm shrink-0 whitespace-nowrap">
                         <i class="fa-solid fa-floppy-disk text-[10px]"></i>
                         <span>백업/복원</span>
@@ -252,7 +254,6 @@
                 </div>
             </div>
 
-            <!-- 강의 리스트 컨테이너 -->
             <div id="courseList" class="flex-1 overflow-y-auto px-4 pb-6 space-y-2.5"></div>
         </main>
     </div>
@@ -333,7 +334,19 @@
         </div>
     </div>
 
-    <!-- 공지사항 모달 (1~2줄 간결 정렬) -->
+    <!-- 사진 반영 완료 안내 모달 -->
+    <div id="photoDoneModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[90] flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl text-center fade-in">
+            <div class="w-12 h-12 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center mx-auto mb-3">
+                <i class="fa-solid fa-circle-check text-xl"></i>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900 mb-2">반영 접수 완료</h3>
+            <p id="photoDoneMsg" class="text-xs text-slate-600 leading-relaxed mb-4"></p>
+            <button onclick="closePhotoDoneModal()" class="w-full py-2.5 rounded-xl bg-violet-600 text-white text-xs font-bold">확인</button>
+        </div>
+    </div>
+
+    <!-- 공지사항 모달 -->
     <div id="noticeModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <div class="bg-white w-full max-w-sm rounded-3xl p-4 shadow-2xl fade-in">
             <div class="flex items-center justify-between mb-3">
@@ -345,6 +358,7 @@
                     <i class="fa-solid fa-xmark text-xs"></i>
                 </button>
             </div>
+            <ol id="dynamicNoticeList" class="space-y-1.5 text-[11px] text-slate-700 leading-snug break-keep mb-2 max-h-48 overflow-y-auto"></ol>
             <ol class="space-y-1.5 text-[11px] text-slate-700 leading-snug break-keep">
                 <li class="flex gap-1.5 bg-slate-50 px-2.5 py-2 rounded-xl border border-slate-100">
                     <span class="font-bold text-indigo-600 shrink-0">1.</span>
@@ -379,225 +393,216 @@
         </div>
     </div>
 
-    <!-- 법무연수원 앱/웹 선택 모달 -->
+    <!-- 법무연수원 웹 열기 모달 -->
     <div id="iojChoiceModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[80] flex items-center justify-center p-4">
         <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl text-center fade-in">
             <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center mx-auto mb-3">
                 <i class="fa-solid fa-scale-balanced text-xl"></i>
             </div>
-            <h3 class="text-sm font-bold text-slate-900 mb-1">법무연수원 사이버교육센터</h3>
-            <p class="text-[11px] text-slate-500 mb-4">열기 방식을 선택해 주세요</p>
+            <h3 class="text-sm font-bold text-slate-900 mb-3">법무연수원 사이버교육센터</h3>
             <div class="space-y-2">
-                <button onclick="openIojApp()" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white text-xs font-bold flex items-center justify-center gap-2 transition">
-                    <i class="fa-solid fa-mobile-screen-button"></i>
-                    <span>앱으로 열기</span>
-                </button>
                 <button onclick="openIojWeb()" class="w-full py-3 rounded-xl bg-sky-50 hover:bg-sky-100 active:scale-[0.98] text-sky-800 border border-sky-200 text-xs font-bold flex items-center justify-center gap-2 transition">
                     <i class="fa-solid fa-globe"></i>
                     <span>웹으로 열기</span>
                 </button>
+                <p class="text-[11px] font-medium text-slate-500 pt-1">앱이 있다면 앱으로 시청하길 추천</p>
             </div>
             <button onclick="closeIojChoiceModal()" class="w-full mt-3 py-2 rounded-xl text-slate-400 hover:text-slate-600 text-xs font-semibold transition">취소</button>
         </div>
     </div>
 
-    <!-- 원작자 인증 팝업 (이스터 에그) -->
-    <div id="authorModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[70] flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-xs rounded-3xl p-6 shadow-2xl text-center fade-in">
-            <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-3">
-                <i class="fa-solid fa-shield-halved text-xl"></i>
+    <!-- 지해로 앱/웹 선택 모달 -->
+    <div id="jihaeroChoiceModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[80] flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl text-center fade-in">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center mx-auto mb-3">
+                <i class="fa-solid fa-compass text-xl"></i>
             </div>
-            <h3 class="text-sm font-bold text-slate-900 mb-2">원작자 인증</h3>
-            <p class="text-xs text-slate-700 leading-relaxed font-medium">
-                본 어플의 원작자는<br>
-                <strong class="text-indigo-700">해양수산부 서해어업관리단 김명준</strong>입니다.
-            </p>
-            <button onclick="closeAuthorModal()" class="w-full mt-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition">확인</button>
+            <h3 class="text-sm font-bold text-slate-900 mb-3">지해로 (智海路)</h3>
+            <div class="space-y-2">
+                <button onclick="openJihaeroApp()" class="w-full py-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 active:scale-[0.98] text-white text-xs font-bold flex items-center justify-center gap-2 transition">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    <span>앱으로 열기</span>
+                </button>
+                <button onclick="openJihaeroWeb()" class="w-full py-3 rounded-xl bg-sky-50 hover:bg-sky-100 active:scale-[0.98] text-sky-800 border border-sky-200 text-xs font-bold flex items-center justify-center gap-2 transition">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>웹으로 열기</span>
+                </button>
+            </div>
+            <button onclick="closeJihaeroChoiceModal()" class="w-full mt-3 py-2 rounded-xl text-slate-400 hover:text-slate-600 text-xs font-semibold transition">취소</button>
         </div>
     </div>
 
-    <!-- 이수 내역 백업/복원 모달 -->
-    <div id="backupModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[65] flex items-center justify-center p-4">
+    <!-- 백업 / 복원 모달 -->
+    <div id="backupModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[85] flex items-center justify-center p-4">
         <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl fade-in">
             <div class="flex items-center justify-between mb-3">
-                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-                    <i class="fa-solid fa-floppy-disk text-sky-600"></i>
-                    이수 내역 백업 / 복원
-                </h3>
-                <button onclick="closeBackupModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500">
-                    <i class="fa-solid fa-xmark"></i>
+                <h3 class="text-sm font-bold text-slate-900">이수 내역 백업 / 복원</h3>
+                <button onclick="closeBackupModal()" class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
+                    <i class="fa-solid fa-xmark text-xs"></i>
                 </button>
             </div>
-            <p class="text-xs text-slate-500 leading-relaxed mb-3">
-                아래 코드를 <strong>복사</strong>해 메모장·카톡에 보관해 두었다가, 나중에 휴대폰을 바꾸거나 초기화됐을 때 <strong>붙여넣기</strong>로 그대로 복원하세요.
-            </p>
-            <textarea id="backupCodeInput" rows="4" placeholder="여기에 백업 코드를 붙여넣으세요..." class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-mono bg-slate-50 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 mb-3 resize-none"></textarea>
+            <p class="text-[11px] text-slate-500 mb-2">아래 백업 코드를 복사해 두거나, 저장해 둔 코드를 붙여넣고 복원하세요.</p>
+            <textarea id="backupCodeInput" rows="4" class="w-full p-2.5 rounded-xl border border-slate-200 text-[11px] bg-slate-50 font-mono mb-3"></textarea>
             <div class="flex gap-2">
-                <button onclick="copyBackupCode()" class="flex-1 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
-                    <i class="fa-regular fa-copy"></i>
-                    <span>현재 내역 복사</span>
-                </button>
-                <button onclick="restoreBackupCode()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
-                    <i class="fa-solid fa-rotate-left"></i>
-                    <span>코드로 복원</span>
-                </button>
+                <button onclick="copyBackupCode()" class="flex-1 py-2.5 rounded-xl bg-sky-600 text-white text-xs font-bold">코드 복사</button>
+                <button onclick="restoreBackupCode()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">복원하기</button>
             </div>
         </div>
     </div>
 
-    <!-- 80시간 달성 축하 팝업 -->
-    <div id="congratsModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[75] flex items-center justify-center p-4">
+    <!-- 80시간 달성 축하 모달 -->
+    <div id="congratsModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[95] flex items-center justify-center p-4">
         <div class="bg-white w-full max-w-xs rounded-3xl p-6 shadow-2xl text-center fade-in">
-            <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-500 flex items-center justify-center mx-auto mb-3 shadow-inner">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-500 flex items-center justify-center mx-auto mb-3">
                 <i class="fa-solid fa-trophy text-2xl"></i>
             </div>
-            <h3 class="text-base font-bold text-slate-900 mb-2">필수 이수 시간 달성!</h3>
-            <p class="text-sm text-emerald-700 font-bold leading-relaxed">
-                축하합니다, 이제 쉬세요!
-            </p>
-            <p class="text-[11px] text-slate-500 mt-1.5">
-                필수 이수 기준 80시간을 모두 채우셨습니다.
-            </p>
-            <button onclick="closeCongratsModal()" class="w-full mt-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition">확인</button>
+            <h3 class="text-base font-bold text-slate-900 mb-1">축하합니다! 🎉</h3>
+            <p class="text-xs text-slate-600 mb-4">필수 이수 시간 <strong>80시간 이상</strong>을 모두 달성하셨습니다!</p>
+            <button onclick="closeCongratsModal()" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">확인</button>
         </div>
     </div>
 
-    <!-- 토스트 알림 (긴 문구도 잘리지 않도록 줄바꿈 허용) -->
-    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900/90 text-white text-xs font-medium px-4 py-2.5 rounded-2xl shadow-lg z-[60] max-w-[90vw] text-center leading-snug break-keep"></div>
-
-    <!-- 사진 반영 완료 팝업 -->
-    <div id="photoDoneModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[85] flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-xs rounded-3xl p-6 shadow-2xl text-center fade-in">
-            <div class="w-14 h-14 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center mx-auto mb-3 shadow-inner">
-                <i class="fa-solid fa-circle-check text-2xl"></i>
-            </div>
-            <h3 class="text-base font-bold text-slate-900 mb-2">반영 완료!</h3>
-            <p id="photoDoneMsg" class="text-xs text-slate-600 leading-relaxed break-keep">
-                선택하신 리스트 사진이 반영되었습니다.<br>
-                <span class="text-slate-400 text-[11px]">(최종 동기화는 채팅창에 사진을 함께 올려주세요)</span>
-            </p>
-            <button onclick="closePhotoDoneModal()" class="w-full mt-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition">확인</button>
+    <!-- 제작자 서명 모달 (제목 5번 터치) -->
+    <div id="authorModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[130] flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl text-center fade-in">
+            <h3 class="text-sm font-bold text-slate-900 mb-1">사이버교육관리시스템</h3>
+            <p class="text-xs text-slate-600 mb-4">원작자: 김명준<br>Copyright &copy; 2026 All rights reserved.</p>
+            <button onclick="closeAuthorModal()" class="w-full py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">닫기</button>
         </div>
     </div>
 
-    <!-- 최초 1회 1인 1기기 인증 잠금 화면 -->
+    <!-- 최초 1회 성함 등록 화면 -->
     <div id="authLockScreen" class="hidden fixed inset-0 z-[100] bg-gradient-to-br from-sky-900 via-blue-900 to-cyan-800 flex items-center justify-center p-5">
         <div class="w-full max-w-xs bg-white rounded-3xl p-6 shadow-2xl text-center fade-in">
             <div class="w-14 h-14 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mx-auto mb-4 shadow-inner">
-                <i class="fa-solid fa-lock text-2xl"></i>
+                <i class="fa-solid fa-user-plus text-2xl"></i>
             </div>
             <h2 class="text-base font-bold text-slate-900 mb-1">사이버교육관리시스템</h2>
-            <p class="text-xs text-slate-500 mb-4 leading-relaxed break-keep">부여받은 인증 번호를 입력하세요</p>
-            <input id="authCodeInput" type="text" placeholder="예: MOF-001" onkeydown="if(event.key==='Enter') verifyAuthCode()" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm text-center font-bold tracking-wider uppercase focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 mb-2.5">
+            <p class="text-xs text-slate-500 mb-4 leading-relaxed break-keep">성함을 입력하고 시작하세요</p>
+            <input id="authCodeInput" type="text" placeholder="예: 홍길동" onkeydown="if(event.key==='Enter') verifyAuthCode()" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm text-center font-bold focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 mb-2.5">
             <p id="authErrorMsg" class="hidden text-[11px] font-semibold text-rose-600 mb-2.5 leading-snug break-keep"></p>
             <button id="authSubmitBtn" onclick="verifyAuthCode()" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 active:scale-[0.98] text-white text-sm font-bold shadow-md shadow-sky-200 transition">
-                인증하고 시작하기
+                사용자 등록하고 시작하기
             </button>
-            <p class="text-[10px] text-slate-400 mt-3 leading-snug">최초 1회 인증 후에는 이 기기에서 바로 열립니다.</p>
+            <p class="text-[10px] text-slate-400 mt-3 leading-snug">최초 1회 등록 후에는 이 기기에서 바로 열립니다.</p>
+            <button onclick="openAdminLoginModal()" class="mt-3 text-[11px] font-semibold text-slate-400 hover:text-sky-700 underline underline-offset-2 transition">
+                관리자 로그인
+            </button>
         </div>
     </div>
 
+    <!-- 새 공지 자동 알림 팝업 -->
+    <div id="newNoticePopupModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[110] flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl text-center fade-in">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center mx-auto mb-3">
+                <i class="fa-solid fa-bell text-xl animate-bounce"></i>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900 mb-1">새 공지사항이 등록되었습니다!</h3>
+            <p class="text-[11px] text-slate-500 mb-3">업데이트된 공지 내용을 확인해 주세요.</p>
+            <div id="newNoticePopupContent" class="text-left bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-slate-800 mb-4 max-h-36 overflow-y-auto"></div>
+            <button onclick="confirmNewNoticePopup()" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition">확인</button>
+        </div>
+    </div>
+
+    <!-- 관리자 로그인 비밀번호 모달 -->
+    <div id="adminLoginModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[120] flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl text-center fade-in">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center mx-auto mb-3">
+                <i class="fa-solid fa-user-shield text-xl"></i>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900 mb-1">관리자 로그인</h3>
+            <p class="text-[11px] text-slate-500 mb-3">관리자 비밀번호를 입력하세요.</p>
+            <input id="adminPwInput" type="password" placeholder="비밀번호" onkeydown="if(event.key==='Enter') submitAdminLogin()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-center mb-2 focus:outline-none focus:ring-2 focus:ring-slate-500/30">
+            <p id="adminLoginErr" class="hidden text-[11px] text-rose-600 font-semibold mb-2"></p>
+            <div class="flex gap-2">
+                <button onclick="closeAdminLoginModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">취소</button>
+                <button onclick="submitAdminLogin()" class="flex-1 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">로그인</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 관리자 대시보드 모달 -->
+    <div id="adminDashboardModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[125] flex items-center justify-center p-3">
+        <div class="bg-white w-full max-w-md max-h-[90vh] rounded-3xl p-4 shadow-2xl flex flex-col fade-in">
+            <div class="flex items-center justify-between mb-3 shrink-0">
+                <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                    <i class="fa-solid fa-screwdriver-wrench text-indigo-600"></i>
+                    관리자 대시보드
+                </h3>
+                <button onclick="closeAdminDashboard()" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+            <div class="overflow-y-auto space-y-3 pr-1 flex-1">
+                <div class="grid grid-cols-2 gap-2">
+                    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 text-center">
+                        <p class="text-[10px] font-semibold text-sky-700">오늘 신규 등록</p>
+                        <p id="adminTodayCount" class="text-lg font-bold text-sky-900">0명</p>
+                    </div>
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-3 text-center">
+                        <p class="text-[10px] font-semibold text-indigo-700">누적 전체</p>
+                        <p id="adminTotalCount" class="text-lg font-bold text-indigo-900">0명</p>
+                    </div>
+                </div>
+                <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-3">
+                    <p class="text-xs font-bold text-amber-800 mb-1.5">오늘 새로 등록한 사람</p>
+                    <div id="adminTodayList" class="text-[11px] text-slate-700 space-y-1"></div>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2">
+                    <p class="text-xs font-bold text-slate-800">새 공지사항 올리기 (자동 팝업 &amp; 빨간 점)</p>
+                    <input id="adminNoticeTitle" type="text" placeholder="공지 제목" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white">
+                    <textarea id="adminNoticeContent" rows="2" placeholder="공지 내용을 입력하세요..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white resize-none"></textarea>
+                    <button onclick="adminPostNotice()" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition">공지 등록하기</button>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <p class="text-xs font-bold text-slate-800">전체 등록자 관리</p>
+                        <input id="adminUserSearch" type="text" placeholder="이름 검색" oninput="renderAdminUsers()" class="w-28 px-2 py-1 rounded-lg border border-slate-200 text-[11px] bg-white">
+                    </div>
+                    <div id="adminUserList" class="space-y-1.5 max-h-56 overflow-y-auto"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 서무 전용 읽기 전용 조회 모달 -->
+    <div id="clerkModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[120] flex items-center justify-center p-3">
+        <div class="bg-white w-full max-w-md max-h-[88vh] rounded-3xl p-4 shadow-2xl flex flex-col fade-in">
+            <div class="flex items-center justify-between mb-2 shrink-0">
+                <h3 class="text-sm font-bold text-emerald-800 flex items-center gap-1.5">
+                    <i class="fa-solid fa-eye text-emerald-600"></i>
+                    서무 조회 (읽기 전용)
+                </h3>
+                <button onclick="closeClerkModal()" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+            <input id="clerkSearchInput" type="text" placeholder="직원 이름 검색..." oninput="renderClerkUsers()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs mb-2 shrink-0">
+            <div id="clerkUserList" class="overflow-y-auto space-y-1.5 flex-1"></div>
+        </div>
+    </div>
+
+    <!-- 하단 토스트 알림 -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[200] bg-slate-900/90 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap"></div>
+
     <!-- [Watermark Signature] 원작자 서명: 김명준 -->
     <script>
-        // 법무연수원 클릭 시 앱/웹 선택 팝업 표시
-        function openIojLink(event) {
-            if (event) event.preventDefault();
-            document.getElementById('iojChoiceModal').classList.remove('hidden');
-        }
-        function closeIojChoiceModal() {
-            document.getElementById('iojChoiceModal').classList.add('hidden');
-        }
-        function openIojApp() {
-            closeIojChoiceModal();
-            const isAndroid = /Android/i.test(navigator.userAgent);
-            if (isAndroid) {
-                window.location.href = 'intent://ioj.nhi.go.kr#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=https%3A%2F%2Fioj.nhi.go.kr;end';
-            } else {
-                window.open('https://ioj.nhi.go.kr', '_blank', 'noopener,noreferrer');
-            }
-        }
-        function openIojWeb() {
-            closeIojChoiceModal();
-            window.open('https://ioj.nhi.go.kr', '_blank', 'noopener,noreferrer');
-        }
-
-        // 5개 교육 사이트 바로가기
-        const SITES = [
-            { name: '인재개발플랫폼', desc: '공무원 온라인 필수 교육', url: 'https://www.nhi.go.kr', icon: 'fa-building-columns', color: 'from-indigo-500 to-blue-600' },
-            { name: '해양수산부 나라배움터', desc: '해수부 맞춤형 사이버 교육', url: 'https://mof.nhi.go.kr', icon: 'fa-ship', color: 'from-blue-500 to-cyan-600' },
-            { name: '지해로', desc: '연간 10시간 이상 이수 권장', url: 'https://mof.nhi.go.kr', icon: 'fa-compass', color: 'from-cyan-500 to-teal-500' },
-            { name: '법무연수원 사이버교육센터', desc: '특사경 사이버 교육 · 앱/웹 선택', url: 'https://ioj.nhi.go.kr', icon: 'fa-scale-balanced', color: 'from-slate-600 to-slate-800', isIojApp: true },
-            { name: '국립통일교육원', desc: '통일·안보 법정 의무 교육', url: 'https://www.uniedu.go.kr', icon: 'fa-dove', color: 'from-emerald-500 to-green-600' }
-        ];
-
-        const SITE_MAP = {
-            jihaero: { label: '지해로', url: 'https://mof.nhi.go.kr', badge: 'bg-cyan-50 text-cyan-700 border-cyan-200' },
-            mof: { label: '해수부 나라배움터', url: 'https://mof.nhi.go.kr', badge: 'bg-blue-50 text-blue-700 border-blue-200' },
-            ioj: { label: '법무연수원', url: 'https://ioj.nhi.go.kr', badge: 'bg-slate-100 text-slate-700 border-slate-300', isIojApp: true },
-            uniedu: { label: '통일교육원', url: 'https://www.uniedu.go.kr', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
-            nara: { label: '인재개발플랫폼', url: 'https://www.nhi.go.kr', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
-            etc: { label: '기타/온나라', url: '', badge: 'bg-amber-50 text-amber-700 border-amber-200' }
-        };
-
-        const STORAGE_KEY = 'cyber_edu_courses_2026_v13';
-        const CHECKED_HISTORY_KEY = 'cyber_edu_checked_history_v1';
-        const AUTH_VERIFIED_KEY = 'cyber_edu_auth_verified_v1';
-        const DEVICE_ID_KEY = 'cyber_edu_device_id_v1';
-        // 구글 시트 Apps Script 웹 앱 URL (발급 후 아래 따옴표 안에 붙여넣기)
-        const AUTH_API_URL = '';
-
-        // 2026 필수 교육 과정 기본 리스트 (40개)
+        // 기본 교육 과정 목록 (구글 시트 연동 시 추가/수정 가능)
         const DEFAULT_COURSES = [
-            { id: 1, title: '특사경 사이버 교육', site: 'ioj', hours: 0, timeLabel: '', completed: false },
-            { id: 2, title: '지해로 연간 10시간 이상 이수', site: 'jihaero', hours: 10, timeLabel: '10시간', completed: false },
-            { id: 3, title: '서지혜로 연 1회', site: 'jihaero', hours: 0, timeLabel: '', completed: false },
-            { id: 4, title: '선제적 대응을 위한 적극행정', site: 'mof', hours: 2, timeLabel: '2시간', completed: false },
-            { id: 5, title: '청렴, 반부패 교육', site: 'nara', hours: 2, timeLabel: '2시간', completed: false },
-            { id: 6, title: '개인정보보호 교육', site: 'nara', hours: 1, timeLabel: '1시간', completed: false },
-            { id: 7, title: '성희롱·성폭력·성매매·가정폭력 예방교육', site: 'nara', hours: 4, timeLabel: '4시간', completed: false },
-            { id: 8, title: '직장 내 괴롭힘 예방교육', site: 'nara', hours: 1, timeLabel: '1시간', completed: false },
-            { id: 9, title: '장애인식 개선 교육 (1)', site: 'nara', hours: 1, timeLabel: '1시간', group: 'disability', completed: false },
-            { id: 10, title: '장애인식 개선 교육 (2)', site: 'mof', hours: 1, timeLabel: '1시간', group: 'disability', completed: false },
-            { id: 11, title: '통일교육', site: 'uniedu', hours: 1, timeLabel: '1시간', completed: false },
-            { id: 12, title: '안보교육', site: 'uniedu', hours: 1, timeLabel: '1시간', completed: false },
-            { id: 13, title: '민방위/비상대비 교육 (1)', site: 'nara', hours: 1, timeLabel: '1시간', group: 'civil', completed: false },
-            { id: 14, title: '민방위/비상대비 교육 (2)', site: 'nara', hours: 1, timeLabel: '1시간', group: 'civil', completed: false },
-            { id: 15, title: '민방위/비상대비 교육 (3)', site: 'nara', hours: 1, timeLabel: '1시간', group: 'civil', completed: false },
-            { id: 16, title: '민방위/비상대비 교육 (4)', site: 'mof', hours: 1, timeLabel: '1시간', group: 'civil', completed: false },
-            { id: 17, title: '공직자 정보보안 교육', site: 'nara', hours: 1, timeLabel: '1시간', completed: false },
-            { id: 18, title: '공직자 인권교육', site: 'nara', hours: 2, timeLabel: '2시간', completed: false },
-            { id: 19, title: '재난안전 및 소방안전 교육', site: 'nara', hours: 2, timeLabel: '2시간', completed: false },
-            { id: 20, title: '산업안전보건 교육', site: 'mof', hours: 6, timeLabel: '6시간', completed: false },
-            { id: 21, title: '공공데이터 활용 및 이해', site: 'nara', hours: 1, timeLabel: '1시간', completed: false },
-            { id: 22, title: '디지털 역량 강화 교육', site: 'nara', hours: 2, timeLabel: '2시간', completed: false },
-            { id: 23, title: '해양환경 보전 및 관리', site: 'mof', hours: 2, timeLabel: '2시간', completed: false },
-            { id: 24, title: '수산자원 보호 및 단속 실무', site: 'mof', hours: 3, timeLabel: '3시간', completed: false },
-            { id: 25, title: '선박안전관리 및 사고 대응', site: 'mof', hours: 2, timeLabel: '2시간', completed: false },
-            { id: 26, title: '어업관리 실무 과정', site: 'mof', hours: 3, timeLabel: '3시간', completed: false },
-            { id: 27, title: '민원 응대 및 친절 교육', site: 'nara', hours: 1, timeLabel: '1시간', completed: false },
-            { id: 28, title: '행정심판 및 소송 실무', site: 'ioj', hours: 2, timeLabel: '2시간', completed: false },
-            { id: 29, title: '국가공무원법 및 복무제도', site: 'nara', hours: 2, timeLabel: '2시간', completed: false },
-            { id: 30, title: '예산·회계 실무 기초', site: 'nara', hours: 2, timeLabel: '2시간', completed: false },
-            { id: 31, title: '국유재산 및 물품관리', site: 'nara', hours: 2, timeLabel: '2시간', completed: false },
-            { id: 32, title: '공문서 작성 및 보고 기법', site: 'nara', hours: 2, timeLabel: '2시간', completed: false },
-            { id: 33, title: '탄소중립 및 기후변화 대응', site: 'mof', hours: 1, timeLabel: '1시간', completed: false },
-            { id: 34, title: '심폐소생술 및 응급처치', site: 'nara', hours: 2, timeLabel: '2시간', completed: false },
-            { id: 35, title: '해상교통관제 및 항해안전', site: 'mof', hours: 2, timeLabel: '2시간', completed: false },
-            { id: 36, title: '불법어업 단속 법규 이해', site: 'ioj', hours: 2, timeLabel: '2시간', completed: false },
-            { id: 37, title: '공공기관 성인지 감수성 교육', site: 'nara', hours: 2, timeLabel: '2시간', completed: false },
-            { id: 38, title: '건강관리 및 직무스트레스 예방', site: 'nara', hours: 1, timeLabel: '1시간', completed: false },
-            { id: 39, title: '청탁금지법 핵심 사례', site: 'nara', hours: 1, timeLabel: '1시간', completed: false },
-            { id: 40, title: '이해충돌방지법의 이해', site: 'nara', hours: 1, timeLabel: '1시간', completed: false }
+            { id: 1, title: '청렴·반부패 교육', site: 'nara', hours: 2, timeLabel: '2시간', completed: false },
+            { id: 2, title: '직장 내 성희롱·성폭력 예방교육', site: 'nara', hours: 4, timeLabel: '4시간', completed: false },
+            { id: 3, title: '장애인 인식개선 교육', site: 'nara', hours: 1, timeLabel: '1시간', group: 'disability', completed: false },
+            { id: 4, title: '개인정보 보호 교육', site: 'mof', hours: 1, timeLabel: '1시간', completed: false },
+            { id: 5, title: '통일안보 교육', site: 'uniedu', hours: 1, timeLabel: '1시간', completed: false }
         ];
 
-        // 앱 상태 변수
+        // 전역 상태 변수
         let courses = [];
         let currentFilter = 'all';
         let hasShownCongrats = false;
         let titleTapCount = 0;
         let titleTapTimer = null;
 
-        // 상단 타이틀 5번 연속 터치 시 원작자 인증 팝업
         function handleTitleTap() {
             titleTapCount++;
             if (titleTapTimer) clearTimeout(titleTapTimer);
@@ -609,7 +614,73 @@
             }
         }
 
-        // 기기 고유 식별자 생성 및 유지 (1인 1기기 고정용)
+        // 법무연수원 클릭 시 웹 열기 안내 팝업 표시
+        function openIojLink(event) {
+            if (event) event.preventDefault();
+            document.getElementById('iojChoiceModal').classList.remove('hidden');
+        }
+        function closeIojChoiceModal() {
+            document.getElementById('iojChoiceModal').classList.add('hidden');
+        }
+        function openIojWeb() {
+            closeIojChoiceModal();
+            window.open('https://ioj.nhi.go.kr', '_blank', 'noopener,noreferrer');
+        }
+
+        // 지해로 클릭 시 앱/웹 선택 팝업 표시
+        function openJihaeroLink(event) {
+            if (event) event.preventDefault();
+            document.getElementById('jihaeroChoiceModal').classList.remove('hidden');
+        }
+        function closeJihaeroChoiceModal() {
+            document.getElementById('jihaeroChoiceModal').classList.add('hidden');
+        }
+        function openJihaeroApp() {
+            closeJihaeroChoiceModal();
+            const isAndroid = /Android/i.test(navigator.userAgent);
+            if (isAndroid) {
+                window.location.href = 'intent://#Intent;package=kr.co.hunet.MobileLearningCenterForOcean;component=kr.co.hunet.MobileLearningCenterForOcean/kr.co.hunetlib.ui.intro.IntroActivity;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;S.browser_fallback_url=https%3A%2F%2Fmof.nhi.go.kr;end';
+            } else {
+                window.open('https://mof.nhi.go.kr', '_blank', 'noopener,noreferrer');
+            }
+        }
+        function openJihaeroWeb() {
+            closeJihaeroChoiceModal();
+            window.open('https://mof.nhi.go.kr', '_blank', 'noopener,noreferrer');
+        }
+
+        const SITES = [
+            { name: '인재개발플랫폼', desc: '공무원 온라인 필수 교육', url: 'https://www.nhi.go.kr', icon: 'fa-building-columns', color: 'from-indigo-500 to-blue-600' },
+            { name: '해양수산부 나라배움터', desc: '해수부 맞춤형 사이버 교육', url: 'https://mof.nhi.go.kr', icon: 'fa-ship', color: 'from-blue-500 to-cyan-600' },
+            { name: '지해로', desc: '연간 10시간 이상 이수 · 앱/웹 선택', url: 'https://mof.nhi.go.kr', icon: 'fa-compass', color: 'from-cyan-500 to-teal-500', isJihaeroApp: true },
+            { name: '법무연수원 사이버교육센터', desc: '특사경 사이버 교육 · 웹 열기', url: 'https://ioj.nhi.go.kr', icon: 'fa-scale-balanced', color: 'from-slate-600 to-slate-800', isIojApp: true },
+            { name: '국립통일교육원', desc: '통일·안보 법정 의무 교육', url: 'https://www.uniedu.go.kr', icon: 'fa-dove', color: 'from-emerald-500 to-green-600' }
+        ];
+
+        const SITE_MAP = {
+            jihaero: { label: '지해로', url: 'https://mof.nhi.go.kr', badge: 'bg-cyan-50 text-cyan-700 border-cyan-200', isJihaeroApp: true },
+            mof: { label: '해수부 나라배움터', url: 'https://mof.nhi.go.kr', badge: 'bg-blue-50 text-blue-700 border-blue-200' },
+            ioj: { label: '법무연수원', url: 'https://ioj.nhi.go.kr', badge: 'bg-slate-100 text-slate-700 border-slate-300', isIojApp: true },
+            uniedu: { label: '통일교육원', url: 'https://www.uniedu.go.kr', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+            nara: { label: '인재개발플랫폼', url: 'https://www.nhi.go.kr', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
+            etc: { label: '기타/온나라', url: '', badge: 'bg-amber-50 text-amber-700 border-amber-200' }
+        };
+
+        const STORAGE_KEY = 'cyber_edu_courses_2026_v13';
+        const CHECKED_HISTORY_KEY = 'cyber_edu_checked_history_v1';
+        const AUTH_VERIFIED_KEY = 'cyber_edu_auth_verified_v1';
+        const DEVICE_ID_KEY = 'cyber_edu_device_id_v1';
+        const USER_NAME_KEY = 'cyber_edu_user_name_v1';
+        const SEEN_NOTICE_VER_KEY = 'cyber_edu_seen_notice_ver_v1';
+        const AUTH_API_URL = 'https://script.google.com/macros/s/AKfycbxnL2EbOvc0_f0AQ0sgwTPy4-DBAan0eberkwdb4qcyh1uWL51J7PwnkAAtSaEsjhVN/exec';
+
+        let currentUser = null;
+        let serverNotices = [];
+        let serverNoticeVersion = '1';
+        let adminPasswordCache = '';
+        let adminUsersCache = [];
+        let clerkUsersCache = [];
+
         function getOrCreateDeviceId() {
             let deviceId = '';
             try {
@@ -624,67 +695,294 @@
             return deviceId;
         }
 
-        // 최초 1회 인증 상태 확인
-        function checkAuthLock() {
+        async function checkAuthLock() {
             let isVerified = false;
+            let savedName = '';
             try {
                 isVerified = localStorage.getItem(AUTH_VERIFIED_KEY) === 'true';
+                savedName = localStorage.getItem(USER_NAME_KEY) || '';
             } catch (e) {}
             const lockEl = document.getElementById('authLockScreen');
-            if (!lockEl) return;
-            if (isVerified) {
-                lockEl.classList.add('hidden');
-            } else {
-                lockEl.classList.remove('hidden');
+            if (lockEl) {
+                lockEl.classList.toggle('hidden', isVerified);
             }
+            const badgeEl = document.getElementById('currentUserBadge');
+            if (badgeEl && savedName) {
+                badgeEl.textContent = `${savedName}님 접속 중`;
+            }
+            await syncFromServer();
         }
 
-        // 인증 번호 검증 (구글 시트 연동 시 실제 1인 1기기 체크)
+        async function syncFromServer() {
+            if (!AUTH_API_URL) return;
+            const deviceId = getOrCreateDeviceId();
+            try {
+                const res = await fetch(`${AUTH_API_URL}?action=init&userId=${encodeURIComponent(deviceId)}`);
+                const data = await res.json();
+                if (!data.ok) return;
+
+                if (data.me) {
+                    currentUser = data.me;
+                    try { localStorage.setItem(USER_NAME_KEY, data.me.name); } catch (e) {}
+                    const badgeEl = document.getElementById('currentUserBadge');
+                    if (badgeEl) badgeEl.textContent = `${data.me.name}님${data.me.role === 'clerk' ? ' (서무)' : ''}`;
+                    const clerkBtn = document.getElementById('clerkOpenBtn');
+                    if (clerkBtn) clerkBtn.classList.toggle('hidden', data.me.role !== 'clerk');
+                }
+
+                serverNotices = Array.isArray(data.notices) ? data.notices : [];
+                serverNoticeVersion = String(data.noticeVersion || '1');
+                renderDynamicNotices();
+
+                let seenVer = '0';
+                try { seenVer = localStorage.getItem(SEEN_NOTICE_VER_KEY) || '0'; } catch (e) {}
+                const hasUnread = serverNotices.length > 0 && Number(serverNoticeVersion) > Number(seenVer);
+                const redDot = document.getElementById('noticeRedDot');
+                if (redDot) redDot.classList.toggle('hidden', !hasUnread);
+
+                if (hasUnread) {
+                    const latest = serverNotices[0];
+                    const popupBody = document.getElementById('newNoticePopupContent');
+                    if (popupBody) {
+                        popupBody.innerHTML = `<p class="font-bold text-slate-900 mb-1">${latest.title || '새 공지'}</p><p class="whitespace-pre-line text-slate-700">${latest.content || ''}</p><p class="text-[10px] text-slate-400 mt-2">${latest.createdAt || ''}</p>`;
+                    }
+                    document.getElementById('newNoticePopupModal')?.classList.remove('hidden');
+                }
+            } catch (e) {}
+        }
+
+        function confirmNewNoticePopup() {
+            try { localStorage.setItem(SEEN_NOTICE_VER_KEY, serverNoticeVersion); } catch (e) {}
+            document.getElementById('newNoticePopupModal')?.classList.add('hidden');
+            document.getElementById('noticeRedDot')?.classList.add('hidden');
+        }
+
+        function renderDynamicNotices() {
+            const el = document.getElementById('dynamicNoticeList');
+            if (!el) return;
+            if (serverNotices.length === 0) {
+                el.innerHTML = '';
+                return;
+            }
+            el.innerHTML = serverNotices.map((n, idx) => `
+                <li class="bg-amber-50 border border-amber-200 px-2.5 py-2 rounded-xl">
+                    <div class="flex items-center justify-between gap-1 mb-0.5">
+                        <span class="font-bold text-amber-900">${idx === 0 ? '<span class="inline-block px-1 py-0.5 rounded bg-rose-500 text-white text-[9px] mr-1">NEW</span>' : ''}${n.title || '공지'}</span>
+                        <span class="text-[9px] text-slate-400 shrink-0">${(n.createdAt || '').slice(0, 10)}</span>
+                    </div>
+                    <p class="text-slate-700 whitespace-pre-line">${n.content || ''}</p>
+                </li>
+            `).join('');
+        }
+
         async function verifyAuthCode() {
             const inputEl = document.getElementById('authCodeInput');
             const errEl = document.getElementById('authErrorMsg');
             const btnEl = document.getElementById('authSubmitBtn');
-            const code = (inputEl?.value || '').trim().toUpperCase();
+            const name = (inputEl?.value || '').trim();
 
             errEl.classList.add('hidden');
-            if (!code) {
-                errEl.textContent = '부여받은 인증 번호를 입력해 주세요.';
+            if (!name) {
+                errEl.textContent = '성함을 입력해 주세요.';
                 errEl.classList.remove('hidden');
-                return;
-            }
-
-            // 서버 URL이 아직 비어 있을 때는 로컬 테스트 모드로 1회 통과
-            if (!AUTH_API_URL) {
-                try { localStorage.setItem(AUTH_VERIFIED_KEY, 'true'); } catch (e) {}
-                document.getElementById('authLockScreen').classList.add('hidden');
-                showToast('인증이 완료되었습니다. (다음부터 바로 열립니다)');
                 return;
             }
 
             const deviceId = getOrCreateDeviceId();
             btnEl.disabled = true;
-            btnEl.textContent = '인증 확인 중...';
+            btnEl.textContent = '등록 중...';
 
             try {
-                const url = `${AUTH_API_URL}?code=${encodeURIComponent(code)}&deviceId=${encodeURIComponent(deviceId)}`;
-                const res = await fetch(url);
+                const res = await fetch(AUTH_API_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ action: 'register_user', name, deviceId })
+                });
                 const data = await res.json();
                 if (data.ok) {
-                    try { localStorage.setItem(AUTH_VERIFIED_KEY, 'true'); } catch (e) {}
+                    currentUser = data.user;
+                    try {
+                        localStorage.setItem(AUTH_VERIFIED_KEY, 'true');
+                        localStorage.setItem(USER_NAME_KEY, name);
+                    } catch (e) {}
                     document.getElementById('authLockScreen').classList.add('hidden');
-                    showToast('인증이 완료되었습니다. 환영합니다!');
+                    const badgeEl = document.getElementById('currentUserBadge');
+                    if (badgeEl) badgeEl.textContent = `${name}님 접속 중`;
+                    showToast(`${name}님, 등록이 완료되었습니다!`);
+                    syncFromServer();
                 } else {
-                    errEl.textContent = data.message || '유효하지 않거나 이미 다른 기기에서 등록된 번호입니다.';
+                    errEl.textContent = data.message || '등록에 실패했습니다.';
                     errEl.classList.remove('hidden');
                 }
             } catch (e) {
-                errEl.textContent = '인증 서버 연결에 실패했습니다. 인터넷 상태를 확인해 주세요.';
+                errEl.textContent = '서버 연결에 실패했습니다. 잠시 후 다시 시도해 주세요.';
                 errEl.classList.remove('hidden');
             } finally {
                 btnEl.disabled = false;
-                btnEl.textContent = '인증하고 시작하기';
+                btnEl.textContent = '사용자 등록하고 시작하기';
             }
         }
+
+        function openAdminLoginModal() {
+            document.getElementById('adminLoginErr').classList.add('hidden');
+            document.getElementById('adminPwInput').value = '';
+            document.getElementById('adminLoginModal').classList.remove('hidden');
+        }
+        function closeAdminLoginModal() {
+            document.getElementById('adminLoginModal').classList.add('hidden');
+        }
+        async function submitAdminLogin() {
+            const pw = (document.getElementById('adminPwInput').value || '').trim();
+            const errEl = document.getElementById('adminLoginErr');
+            errEl.classList.add('hidden');
+            if (!pw) {
+                errEl.textContent = '비밀번호를 입력하세요.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            try {
+                const res = await fetch(AUTH_API_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ action: 'admin_login', password: pw })
+                });
+                const data = await res.json();
+                if (!data.ok) {
+                    errEl.textContent = data.message || '비밀번호가 올바르지 않습니다.';
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+                adminPasswordCache = pw;
+                adminUsersCache = data.users || [];
+                document.getElementById('adminTodayCount').textContent = `${data.todayNewCount || 0}명`;
+                document.getElementById('adminTotalCount').textContent = `${data.totalCount || 0}명`;
+                const todayListEl = document.getElementById('adminTodayList');
+                const todayUsers = data.todayUsers || [];
+                todayListEl.innerHTML = todayUsers.length === 0
+                    ? '<p class="text-slate-400">오늘 새로 등록한 사람이 없습니다.</p>'
+                    : todayUsers.map(u => `<div class="flex justify-between"><span>${u.name}</span><span class="text-slate-400">${(u.registeredAt || '').slice(11, 16)}</span></div>`).join('');
+                renderAdminUsers();
+                closeAdminLoginModal();
+                document.getElementById('adminDashboardModal').classList.remove('hidden');
+            } catch (e) {
+                errEl.textContent = '서버 연결에 실패했습니다.';
+                errEl.classList.remove('hidden');
+            }
+        }
+        function closeAdminDashboard() {
+            document.getElementById('adminDashboardModal').classList.add('hidden');
+        }
+        function renderAdminUsers() {
+            const q = (document.getElementById('adminUserSearch')?.value || '').trim().toLowerCase();
+            const el = document.getElementById('adminUserList');
+            const filtered = adminUsersCache.filter(u => !q || u.name.toLowerCase().includes(q));
+            el.innerHTML = filtered.length === 0
+                ? '<p class="text-[11px] text-slate-400 text-center py-2">등록된 사용자가 없습니다.</p>'
+                : filtered.map(u => {
+                    const isClerk = u.role === 'clerk';
+                    const doneCnt = Array.isArray(u.completedIds) ? u.completedIds.length : 0;
+                    return `
+                        <div class="bg-white border border-slate-200 rounded-xl px-2.5 py-2 flex items-center justify-between gap-2 text-[11px]">
+                            <div class="min-w-0">
+                                <p class="font-bold text-slate-800 truncate">${u.name} ${isClerk ? '<span class="px-1 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[9px]">서무</span>' : ''}</p>
+                                <p class="text-[10px] text-slate-400">이수 ${doneCnt}개 · ${u.registeredDate || ''}</p>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button onclick="adminToggleClerk('${u.userId}', '${isClerk ? 'user' : 'clerk'}')" class="px-2 py-1 rounded-lg ${isClerk ? 'bg-slate-200 text-slate-700' : 'bg-emerald-500 text-white'} text-[10px] font-bold">
+                                    ${isClerk ? '서무해제' : '서무지정'}
+                                </button>
+                                <button onclick="adminDeleteUser('${u.userId}', '${u.name}')" class="px-2 py-1 rounded-lg bg-rose-500 text-white text-[10px] font-bold">삭제</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+        }
+        async function adminToggleClerk(targetUserId, role) {
+            try {
+                const res = await fetch(AUTH_API_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ action: 'admin_set_role', password: adminPasswordCache, targetUserId, role })
+                });
+                const data = await res.json();
+                if (data.ok) {
+                    const t = adminUsersCache.find(u => u.userId === targetUserId);
+                    if (t) t.role = role;
+                    renderAdminUsers();
+                    showToast(role === 'clerk' ? '서무 권한이 부여되었습니다.' : '서무 권한이 해제되었습니다.');
+                }
+            } catch (e) { showToast('오류가 발생했습니다.'); }
+        }
+        async function adminDeleteUser(targetUserId, name) {
+            try {
+                const res = await fetch(AUTH_API_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ action: 'admin_delete_user', password: adminPasswordCache, targetUserId })
+                });
+                const data = await res.json();
+                if (data.ok) {
+                    adminUsersCache = adminUsersCache.filter(u => u.userId !== targetUserId);
+                    document.getElementById('adminTotalCount').textContent = `${adminUsersCache.length}명`;
+                    renderAdminUsers();
+                    showToast(`${name}님이 DB에서 삭제되었습니다.`);
+                }
+            } catch (e) { showToast('삭제 중 오류가 발생했습니다.'); }
+        }
+        async function adminPostNotice() {
+            const title = (document.getElementById('adminNoticeTitle').value || '').trim();
+            const content = (document.getElementById('adminNoticeContent').value || '').trim();
+            if (!title && !content) {
+                showToast('공지 제목이나 내용을 입력해 주세요.');
+                return;
+            }
+            try {
+                const res = await fetch(AUTH_API_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ action: 'admin_add_notice', password: adminPasswordCache, title, content, isImportant: true })
+                });
+                const data = await res.json();
+                if (data.ok) {
+                    document.getElementById('adminNoticeTitle').value = '';
+                    document.getElementById('adminNoticeContent').value = '';
+                    serverNotices = data.notices || [];
+                    serverNoticeVersion = String(data.noticeVersion || '1');
+                    renderDynamicNotices();
+                    showToast('새 공지가 등록되었습니다. (모든 사용자에게 알림)');
+                }
+            } catch (e) { showToast('공지 등록에 실패했습니다.'); }
+        }
+
+        async function openClerkModal() {
+            const deviceId = getOrCreateDeviceId();
+            try {
+                const res = await fetch(`${AUTH_API_URL}?action=users_readonly&userId=${encodeURIComponent(deviceId)}`);
+                const data = await res.json();
+                if (!data.ok) {
+                    showToast(data.message || '조회 권한이 없습니다.');
+                    return;
+                }
+                clerkUsersCache = data.users || [];
+                renderClerkUsers();
+                document.getElementById('clerkModal').classList.remove('hidden');
+            } catch (e) { showToast('데이터를 불러오지 못했습니다.'); }
+        }
+        function closeClerkModal() {
+            document.getElementById('clerkModal').classList.add('hidden');
+        }
+        function renderClerkUsers() {
+            const q = (document.getElementById('clerkSearchInput')?.value || '').trim().toLowerCase();
+            const el = document.getElementById('clerkUserList');
+            const filtered = clerkUsersCache.filter(u => !q || u.name.toLowerCase().includes(q));
+            el.innerHTML = filtered.length === 0
+                ? '<p class="text-xs text-slate-400 text-center py-4">조회된 직원이 없습니다.</p>'
+                : filtered.map(u => {
+                    const doneCnt = Array.isArray(u.completedIds) ? u.completedIds.length : 0;
+                    return `
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+                            <span class="font-bold text-slate-800">${u.name}</span>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[11px]">이수 ${doneCnt}개</span>
+                        </div>
+                    `;
+                }).join('');
+        }
+
         function openAuthorModal() {
             document.getElementById('authorModal').classList.remove('hidden');
         }
@@ -735,6 +1033,17 @@
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(courses));
                 saveCheckedHistory(courses);
+                if (AUTH_API_URL && localStorage.getItem(AUTH_VERIFIED_KEY) === 'true') {
+                    const completedIds = courses.filter(c => c.completed).map(c => c.id);
+                    fetch(AUTH_API_URL, {
+                        method: 'POST',
+                        body: JSON.stringify({
+                            action: 'save_progress',
+                            userId: getOrCreateDeviceId(),
+                            completedIds
+                        })
+                    }).catch(() => {});
+                }
             } catch (e) {}
         }
 
@@ -742,14 +1051,8 @@
             saveCourses();
             courses = loadCourses();
             renderCourses();
-            showToast('최신 상태로 업데이트되었습니다. (이수 내역 유지)');
-            if (window.location && /^https?:/.test(window.location.protocol)) {
-                setTimeout(() => {
-                    try {
-                        window.location.reload();
-                    } catch (e) {}
-                }, 400);
-            }
+            syncFromServer();
+            showToast('최신 상태로 업데이트되었습니다.');
         }
 
         function getEffectiveStatus(course) {
@@ -769,7 +1072,7 @@
             const container = document.getElementById('siteLinksContainer');
             if (!container) return;
             container.innerHTML = SITES.map(site => {
-                const clickAttr = site.isIojApp ? 'onclick="openIojLink(event)"' : '';
+                const clickAttr = site.isIojApp ? 'onclick="openIojLink(event)"' : (site.isJihaeroApp ? 'onclick="openJihaeroLink(event)"' : '');
                 return `
                 <a href="${site.url}" target="_blank" rel="noopener noreferrer" ${clickAttr}
                    class="flex items-center gap-2.5 app-card px-3 py-2 rounded-xl border border-white/90 hover:border-sky-300 hover:shadow-lg active:scale-[0.99] transition group">
@@ -871,12 +1174,10 @@
         }
 
         function openCongratsModal() {
-            const el = document.getElementById('congratsModal');
-            if (el) el.classList.remove('hidden');
+            document.getElementById('congratsModal')?.classList.remove('hidden');
         }
         function closeCongratsModal() {
-            const el = document.getElementById('congratsModal');
-            if (el) el.classList.add('hidden');
+            document.getElementById('congratsModal')?.classList.add('hidden');
         }
 
         function openBackupModal() {
@@ -896,9 +1197,9 @@
             textarea.setSelectionRange(0, 99999);
             try {
                 document.execCommand('copy');
-                showToast('백업 코드가 복사되었습니다. 메모장이나 카톡에 보관하세요!');
+                showToast('백업 코드가 복사되었습니다!');
             } catch (e) {
-                showToast('복사에 실패했습니다. 코드를 길게 눌러 직접 복사해 주세요.');
+                showToast('코드를 길게 눌러 직접 복사해 주세요.');
             }
         }
         function restoreBackupCode() {
@@ -920,7 +1221,7 @@
                 closeBackupModal();
                 showToast('이수 내역이 성공적으로 복원되었습니다!');
             } catch (e) {
-                showToast('올바르지 않은 백업 코드입니다. 다시 확인해 주세요.');
+                showToast('올바르지 않은 백업 코드입니다.');
             }
         }
 
@@ -966,7 +1267,7 @@
                 const hoursBadge = timeText
                     ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-semibold">${timeText}</span>`
                     : '';
-                const clickAttr = siteInfo.isIojApp ? 'openIojLink(event)' : '';
+                const clickAttr = siteInfo.isIojApp ? 'openIojLink(event)' : (siteInfo.isJihaeroApp ? 'openJihaeroLink(event)' : '');
                 const siteTag = siteInfo.url
                     ? `<a href="${siteInfo.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation(); ${clickAttr}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[10px] font-semibold ${siteInfo.badge} hover:opacity-80 transition">
                          ${siteInfo.label} <i class="fa-solid fa-arrow-up-right-from-square text-[8px]"></i>
@@ -1069,6 +1370,9 @@
         }
 
         function openNoticeModal() {
+            try { localStorage.setItem(SEEN_NOTICE_VER_KEY, serverNoticeVersion); } catch (e) {}
+            document.getElementById('noticeRedDot')?.classList.add('hidden');
+            renderDynamicNotices();
             document.getElementById('noticeModal').classList.remove('hidden');
         }
         function closeNoticeModal() {
@@ -1078,6 +1382,7 @@
         let toastTimer = null;
         function showToast(msg) {
             const el = document.getElementById('toast');
+            if (!el) return;
             el.textContent = msg;
             el.classList.remove('hidden');
             if (toastTimer) clearTimeout(toastTimer);
