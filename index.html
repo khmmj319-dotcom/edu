@@ -577,8 +577,8 @@
                     <i class="fa-solid fa-xmark text-xs"></i>
                 </button>
             </div>
-            <input id="clerkSearchInput" type="text" placeholder="직원 이름 검색..." oninput="renderClerkUsers()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs mb-2 shrink-0">
-            <div id="clerkUserList" class="overflow-y-auto space-y-1.5 flex-1"></div>
+            <input id="clerkSearchInput" type="text" placeholder="직원 이름 검색 (이름 클릭 시 강의명 확인)..." oninput="renderClerkUsers()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs mb-2 shrink-0">
+            <div id="clerkUserList" class="overflow-y-auto space-y-2 flex-1"></div>
         </div>
     </div>
 
@@ -975,18 +975,54 @@
         function closeClerkModal() {
             document.getElementById('clerkModal').classList.add('hidden');
         }
+        function toggleClerkUserDetail(idx) {
+            const el = document.getElementById(`clerkDetail_${idx}`);
+            const icon = document.getElementById(`clerkIcon_${idx}`);
+            if (!el) return;
+            const isHidden = el.classList.toggle('hidden');
+            if (icon) {
+                icon.classList.toggle('fa-chevron-down', isHidden);
+                icon.classList.toggle('fa-chevron-up', !isHidden);
+            }
+        }
         function renderClerkUsers() {
             const q = (document.getElementById('clerkSearchInput')?.value || '').trim().toLowerCase();
             const el = document.getElementById('clerkUserList');
             const filtered = clerkUsersCache.filter(u => !q || u.name.toLowerCase().includes(q));
+            const allCourseList = courses.length > 0 ? courses : DEFAULT_COURSES;
+
             el.innerHTML = filtered.length === 0
                 ? '<p class="text-xs text-slate-400 text-center py-4">조회된 직원이 없습니다.</p>'
-                : filtered.map(u => {
-                    const doneCnt = Array.isArray(u.completedIds) ? u.completedIds.length : 0;
+                : filtered.map((u, idx) => {
+                    const doneSet = new Set(Array.isArray(u.completedIds) ? u.completedIds.map(id => Number(id)) : []);
+                    const doneCourses = allCourseList.filter(c => doneSet.has(Number(c.id)));
+                    const todoCourses = allCourseList.filter(c => !doneSet.has(Number(c.id)));
                     return `
-                        <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
-                            <span class="font-bold text-slate-800">${u.name}</span>
-                            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[11px]">이수 ${doneCnt}개</span>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl overflow-hidden">
+                            <button onclick="toggleClerkUserDetail(${idx})" class="w-full px-3 py-2.5 flex items-center justify-between text-xs hover:bg-slate-100 transition">
+                                <span class="font-bold text-slate-800 flex items-center gap-1.5">
+                                    ${u.name}
+                                    ${u.role === 'clerk' ? '<span class="px-1 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[9px]">서무</span>' : ''}
+                                </span>
+                                <span class="flex items-center gap-1.5">
+                                    <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[11px]">이수 ${doneCourses.length}개</span>
+                                    <i id="clerkIcon_${idx}" class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
+                                </span>
+                            </button>
+                            <div id="clerkDetail_${idx}" class="hidden px-3 pb-2.5 pt-1 border-t border-slate-200/80 bg-white space-y-2 text-[11px]">
+                                <div>
+                                    <p class="font-bold text-emerald-700 mb-1">✓ 이수 완료 (${doneCourses.length})</p>
+                                    ${doneCourses.length === 0
+                                        ? '<p class="text-slate-400 pl-2">없음</p>'
+                                        : doneCourses.map(c => `<p class="text-slate-700 pl-2 py-0.5">• ${c.title}</p>`).join('')}
+                                </div>
+                                <div>
+                                    <p class="font-bold text-rose-600 mb-1">✕ 미이수 (${todoCourses.length})</p>
+                                    ${todoCourses.length === 0
+                                        ? '<p class="text-emerald-600 pl-2 font-semibold">전체 이수 완료!</p>'
+                                        : todoCourses.map(c => `<p class="text-slate-500 pl-2 py-0.5">• ${c.title}</p>`).join('')}
+                                </div>
+                            </div>
                         </div>
                     `;
                 }).join('');
