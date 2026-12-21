@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <!--
   ====================================================================
@@ -87,12 +86,12 @@
     <div class="w-full max-w-md h-dvh sm:h-[760px] sm:max-h-[90vh] app-mesh-bg sm:rounded-[2.25rem] shadow-[0_25px_60px_-15px_rgba(14,116,144,0.28)] overflow-hidden flex flex-col relative border border-white/80">
 
         <!-- 상단 헤더 (해양수산부 오션 블루 테마) -->
-        <header class="bg-gradient-to-br from-slate-900 via-blue-800 to-cyan-600 text-white px-5 pt-5 pb-6 rounded-b-[2.2rem] shadow-[0_14px_32px_-8px_rgba(2,132,199,0.5)] shrink-0 relative overflow-hidden">
+        <header class="bg-gradient-to-br from-slate-900 via-blue-800 to-cyan-600 text-white px-4 pt-3.5 pb-4 rounded-b-[1.75rem] shadow-[0_14px_32px_-8px_rgba(2,132,199,0.5)] shrink-0 relative overflow-hidden">
             <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-cyan-300/25 blur-2xl pointer-events-none"></div>
             <div class="absolute -left-10 -bottom-12 w-44 h-44 rounded-full bg-indigo-400/25 blur-2xl pointer-events-none"></div>
             <div class="absolute right-6 bottom-2 w-24 h-24 rounded-full border border-white/10 pointer-events-none"></div>
             <!-- 1단: 이전 버튼(목록화면) + 연도 배지 + 새로고침·공지사항 (한 줄 균형 정렬) -->
-            <div class="flex items-center justify-between gap-2 mb-3 relative z-10">
+            <div class="flex items-center justify-between gap-2 mb-2 relative z-10">
                 <div class="flex items-center gap-1.5 min-w-0">
                     <button id="backBtn" onclick="showMainView()" class="hidden h-7 px-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 active:scale-95 transition inline-flex items-center gap-1 text-white text-[11px] font-semibold whitespace-nowrap shrink-0" aria-label="메인으로 돌아가기">
                         <i class="fa-solid fa-chevron-left text-[9px]"></i>
@@ -117,46 +116,46 @@
             <!-- 2단: 타이틀 & 아이콘 (잘림 없이 전체 표시) -->
             <div class="flex items-center justify-between gap-2.5 relative z-10">
                 <div class="min-w-0 flex-1">
-                    <h1 id="headerTitle" onclick="handleTitleTap()" class="text-xl font-bold tracking-tight leading-snug select-none cursor-pointer drop-shadow-sm">사이버교육<br>관리시스템</h1>
-                    <p id="headerSubtitle" class="text-[11px] text-sky-100/95 mt-1 leading-snug break-keep">필수 교육 현황 &amp; 바로가기 통합 허브</p>
+                    <h1 id="headerTitle" onclick="handleTitleTap()" class="text-lg font-bold tracking-tight leading-tight select-none cursor-pointer drop-shadow-sm">사이버교육 관리시스템</h1>
+                    <p id="headerSubtitle" class="text-[11px] text-sky-100/95 mt-0.5 leading-snug break-keep">필수 교육 현황 &amp; 바로가기 통합 허브</p>
                 </div>
-                <div class="icon-gloss w-12 h-12 rounded-2xl bg-gradient-to-br from-white/25 to-white/5 border border-white/30 flex items-center justify-center shrink-0 shadow-lg backdrop-blur-md">
-                    <i class="fa-solid fa-graduation-cap text-xl text-cyan-100 drop-shadow-sm"></i>
+                <div class="icon-gloss w-10 h-10 rounded-xl bg-gradient-to-br from-white/25 to-white/5 border border-white/30 flex items-center justify-center shrink-0 shadow-lg backdrop-blur-md">
+                    <i class="fa-solid fa-graduation-cap text-lg text-cyan-100 drop-shadow-sm"></i>
                 </div>
             </div>
         </header>
 
         <!-- 메인 화면 -->
-        <main id="mainView" class="flex-1 overflow-y-auto px-4 py-5 space-y-5 fade-in">
+        <main id="mainView" class="flex-1 overflow-y-auto px-3.5 py-3 space-y-2.5 fade-in">
             <!-- 상단 크게: 교육 리스트 바로가기 카드 -->
-            <button onclick="showListView()" class="w-full text-left app-card rounded-[1.75rem] p-5 hover:shadow-xl border border-white/90 active:scale-[0.99] transition group relative overflow-hidden">
+            <button onclick="showListView()" class="w-full text-left app-card rounded-2xl p-3.5 hover:shadow-xl border border-white/90 active:scale-[0.99] transition group relative overflow-hidden">
                 <div class="absolute -right-6 -top-6 w-36 h-36 bg-gradient-to-br from-sky-200/60 to-indigo-100/30 rounded-full opacity-90 group-hover:scale-110 transition"></div>
                 <div class="relative z-10">
-                    <div class="flex items-center justify-between mb-3.5">
-                        <div class="flex items-center gap-3">
-                            <div class="icon-gloss w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 via-sky-500 to-cyan-400 text-white flex items-center justify-center shadow-lg shadow-sky-300/60 ring-2 ring-white">
-                                <i class="fa-solid fa-list-check text-xl"></i>
+                    <div class="flex items-center justify-between mb-2.5">
+                        <div class="flex items-center gap-2.5">
+                            <div class="icon-gloss w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 via-sky-500 to-cyan-400 text-white flex items-center justify-center shadow-lg shadow-sky-300/60 ring-2 ring-white">
+                                <i class="fa-solid fa-list-check text-base"></i>
                             </div>
                             <div>
-                                <h2 class="text-lg font-bold text-slate-900 tracking-tight">교육 리스트</h2>
-                                <p class="text-xs text-slate-500">이수/미이수 체크 및 검색</p>
+                                <h2 class="text-base font-bold text-slate-900 tracking-tight leading-tight">교육 리스트</h2>
+                                <p class="text-[11px] text-slate-500">이수/미이수 체크 및 검색</p>
                             </div>
                         </div>
-                        <div class="w-9 h-9 rounded-full bg-white shadow-sm border border-sky-100 text-sky-600 flex items-center justify-center group-hover:translate-x-0.5 group-hover:bg-sky-600 group-hover:text-white transition">
-                            <i class="fa-solid fa-arrow-right text-sm"></i>
+                        <div class="w-8 h-8 rounded-full bg-white shadow-sm border border-sky-100 text-sky-600 flex items-center justify-center group-hover:translate-x-0.5 group-hover:bg-sky-600 group-hover:text-white transition">
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
                         </div>
                     </div>
 
                     <!-- 진행률 바 및 요약 수치 -->
-                    <div class="bg-gradient-to-br from-sky-50/90 via-white/80 to-indigo-50/50 rounded-2xl p-3.5 border border-sky-100/90 shadow-inner">
-                        <div class="flex items-center justify-between text-xs mb-2">
+                    <div class="bg-gradient-to-br from-sky-50/90 via-white/80 to-indigo-50/50 rounded-xl p-2.5 border border-sky-100/90 shadow-inner">
+                        <div class="flex items-center justify-between text-[11px] mb-1.5">
                             <span class="font-semibold text-slate-700">전체 이수 진행률</span>
-                            <span id="mainProgressText" class="font-bold text-sky-700 bg-sky-100/80 px-2 py-0.5 rounded-full text-[11px]">0% (0 / 0)</span>
+                            <span id="mainProgressText" class="font-bold text-sky-700 bg-sky-100/80 px-2 py-0.5 rounded-full text-[10px]">0% (0 / 0)</span>
                         </div>
-                        <div class="w-full h-3 bg-slate-200/70 rounded-full overflow-hidden shadow-inner p-[2px]">
+                        <div class="w-full h-2.5 bg-slate-200/70 rounded-full overflow-hidden shadow-inner p-[2px]">
                             <div id="mainProgressBar" class="h-full bg-gradient-to-r from-blue-600 via-cyan-500 to-emerald-400 rounded-full transition-all duration-500 shadow-sm" style="width: 0%;"></div>
                         </div>
-                        <div class="flex items-center justify-between mt-2.5 text-[11px] font-medium">
+                        <div class="flex items-center justify-between mt-1.5 text-[10px] font-medium">
                             <span class="text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-2 py-0.5 rounded-full"><i class="fa-solid fa-circle-check mr-1"></i>이수 <strong id="mainDoneCount">0</strong>개</span>
                             <span class="text-rose-600 bg-rose-50 border border-rose-200/60 px-2 py-0.5 rounded-full"><i class="fa-regular fa-circle mr-1"></i>미이수 <strong id="mainTodoCount">0</strong>개</span>
                         </div>
@@ -165,16 +164,16 @@
             </button>
 
             <!-- 중간 감성 일러스트 배너 (이미지 없어도 기본 디자인 배너로 예쁘게 표시) -->
-            <div class="relative rounded-[1.75rem] overflow-hidden shadow-lg border border-white/90 bg-gradient-to-r from-sky-600 via-cyan-500 to-teal-500 min-h-[112px] flex items-end">
+            <div class="relative rounded-2xl overflow-hidden shadow-md border border-white/90 bg-gradient-to-r from-sky-600 via-cyan-500 to-teal-500 h-[76px] flex items-end">
                 <div class="absolute -right-6 -top-8 w-32 h-32 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
-                <div class="absolute left-4 top-3 flex items-center gap-2 text-white/90 z-10 pointer-events-none">
-                    <span class="px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-sm border border-white/25 text-[10px] font-bold">DAILY TIP</span>
+                <div class="absolute left-3 top-2 flex items-center gap-2 text-white/90 z-10 pointer-events-none">
+                    <span class="px-1.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm border border-white/25 text-[9px] font-bold">DAILY TIP</span>
                 </div>
                 <img src="1797713882523.gif" alt="바다 창가에서 공부하는 수달"
                      onerror="this.style.display='none';"
                      class="absolute inset-0 w-full h-full object-cover object-center block">
-                <div class="relative z-10 w-full bg-gradient-to-t from-slate-900/75 via-slate-900/35 to-transparent px-4 pt-8 pb-3">
-                    <p class="text-xs font-semibold text-white drop-shadow-sm flex items-center gap-1.5">
+                <div class="relative z-10 w-full bg-gradient-to-t from-slate-900/75 via-slate-900/35 to-transparent px-3 pt-5 pb-2">
+                    <p class="text-[11px] font-semibold text-white drop-shadow-sm flex items-center gap-1.5">
                         <i class="fa-solid fa-mug-hot text-amber-300"></i>
                         <span>오늘도 한 걸음, 차근차근 필수 교육 완료하기!</span>
                     </p>
@@ -183,14 +182,14 @@
 
             <!-- 5개 교육 사이트 바로가기 -->
             <section>
-                <div class="flex items-center justify-between px-1 mb-3">
-                    <h3 class="text-sm font-bold text-slate-700 flex items-center gap-1.5">
-                        <i class="fa-solid fa-arrow-up-right-from-square text-sky-600 text-xs"></i>
+                <div class="flex items-center justify-between px-1 mb-1.5">
+                    <h3 class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-sky-600 text-[11px]"></i>
                         교육 사이트 바로가기
                     </h3>
-                    <span class="text-[11px] text-slate-500 font-medium">5개 기관 연동</span>
+                    <span class="text-[10px] text-slate-500 font-medium">5개 기관 연동</span>
                 </div>
-                <div class="grid grid-cols-1 gap-2.5" id="siteLinksContainer"></div>
+                <div class="grid grid-cols-1 gap-1.5" id="siteLinksContainer"></div>
             </section>
         </main>
 
@@ -773,16 +772,16 @@
                 const clickAttr = site.isIojApp ? 'onclick="openIojLink(event)"' : '';
                 return `
                 <a href="${site.url}" target="_blank" rel="noopener noreferrer" ${clickAttr}
-                   class="flex items-center gap-3.5 app-card p-3.5 rounded-2xl border border-white/90 hover:border-sky-300 hover:shadow-xl active:scale-[0.99] transition group">
-                    <div class="icon-gloss w-11 h-11 rounded-2xl bg-gradient-to-br ${site.color} text-white flex items-center justify-center shadow-lg ring-2 ring-white shrink-0">
-                        <i class="fa-solid ${site.icon} text-base drop-shadow-sm"></i>
+                   class="flex items-center gap-2.5 app-card px-3 py-2 rounded-xl border border-white/90 hover:border-sky-300 hover:shadow-lg active:scale-[0.99] transition group">
+                    <div class="icon-gloss w-9 h-9 rounded-xl bg-gradient-to-br ${site.color} text-white flex items-center justify-center shadow-md ring-2 ring-white shrink-0">
+                        <i class="fa-solid ${site.icon} text-sm drop-shadow-sm"></i>
                     </div>
                     <div class="flex-1 min-w-0">
-                        <p class="text-[13px] font-bold text-slate-800 leading-snug break-keep group-hover:text-sky-700 transition">${site.name}</p>
-                        <p class="text-[11px] text-slate-500 leading-snug break-keep mt-0.5">${site.desc}</p>
+                        <p class="text-[12px] font-bold text-slate-800 leading-tight break-keep group-hover:text-sky-700 transition">${site.name}</p>
+                        <p class="text-[10px] text-slate-500 leading-tight break-keep mt-0.5">${site.desc}</p>
                     </div>
-                    <div class="w-8 h-8 rounded-full bg-white shadow-sm border border-slate-100 group-hover:bg-sky-600 group-hover:border-sky-600 text-slate-400 group-hover:text-white flex items-center justify-center transition shrink-0">
-                        <i class="fa-solid fa-chevron-right text-[11px]"></i>
+                    <div class="w-7 h-7 rounded-full bg-white shadow-sm border border-slate-100 group-hover:bg-sky-600 group-hover:border-sky-600 text-slate-400 group-hover:text-white flex items-center justify-center transition shrink-0">
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
                     </div>
                 </a>
             `;
@@ -804,7 +803,7 @@
             document.getElementById('mainView').classList.remove('hidden');
             document.getElementById('backBtn').classList.add('hidden');
             document.getElementById('yearBadge').classList.remove('hidden');
-            document.getElementById('headerTitle').innerHTML = '사이버교육<br>관리시스템';
+            document.getElementById('headerTitle').textContent = '사이버교육 관리시스템';
             document.getElementById('headerSubtitle').textContent = '필수 교육 현황 & 바로가기 통합 허브';
             updateMainProgress();
         }
@@ -1099,4 +1098,3 @@
     <!-- Copyright (c) 2026 김명준. 무단 재배포 금지. -->
 </body>
 </html>
-```
