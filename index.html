@@ -104,8 +104,8 @@
                         <i class="fa-solid fa-rotate-right text-[11px]"></i>
                     </button>
                     <button id="clerkOpenBtn" onclick="openClerkModal()" class="hidden h-7 px-2.5 rounded-full bg-emerald-400 hover:bg-emerald-300 active:scale-95 text-slate-900 text-[11px] font-bold shadow-sm flex items-center gap-1 transition whitespace-nowrap" aria-label="서무 조회">
-                        <i class="fa-solid fa-users text-[10px]"></i>
-                        <span>서무조회</span>
+                        <i class="fa-solid fa-user-tie text-[10px]"></i>
+                        <span>서무</span>
                     </button>
                     <button onclick="openNoticeModal()" class="relative h-7 px-2.5 rounded-full bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-900 text-[11px] font-bold shadow-sm flex items-center gap-1 transition whitespace-nowrap" aria-label="공지사항">
                         <i class="fa-solid fa-bullhorn text-[10px]"></i>
@@ -704,7 +704,7 @@
             } catch (e) {}
             const lockEl = document.getElementById('authLockScreen');
             if (lockEl) {
-                lockEl.classList.toggle('hidden', isVerified);
+                lockEl.classList.toggle('hidden', isVerified && !!savedName);
             }
             const badgeEl = document.getElementById('currentUserBadge');
             if (badgeEl && savedName) {
@@ -723,11 +723,18 @@
 
                 if (data.me) {
                     currentUser = data.me;
-                    try { localStorage.setItem(USER_NAME_KEY, data.me.name); } catch (e) {}
+                    try {
+                        localStorage.setItem(AUTH_VERIFIED_KEY, 'true');
+                        localStorage.setItem(USER_NAME_KEY, data.me.name);
+                    } catch (e) {}
+                    document.getElementById('authLockScreen')?.classList.add('hidden');
                     const badgeEl = document.getElementById('currentUserBadge');
                     if (badgeEl) badgeEl.textContent = `${data.me.name}님${data.me.role === 'clerk' ? ' (서무)' : ''}`;
                     const clerkBtn = document.getElementById('clerkOpenBtn');
                     if (clerkBtn) clerkBtn.classList.toggle('hidden', data.me.role !== 'clerk');
+                } else {
+                    // 업데이트 전 접속자 또는 관리자 DB에서 삭제된 경우 성함 등록 창 표시
+                    document.getElementById('authLockScreen')?.classList.remove('hidden');
                 }
 
                 serverNotices = Array.isArray(data.notices) ? data.notices : [];
@@ -807,6 +814,8 @@
                     document.getElementById('authLockScreen').classList.add('hidden');
                     const badgeEl = document.getElementById('currentUserBadge');
                     if (badgeEl) badgeEl.textContent = `${name}님 접속 중`;
+                    // 기존 로컬 이수 내역이 있다면 구글 시트에도 즉시 백업
+                    saveCourses();
                     showToast(`${name}님, 등록이 완료되었습니다!`);
                     syncFromServer();
                 } else {
